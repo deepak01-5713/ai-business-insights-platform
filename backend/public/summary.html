@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space_Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#6b727d",
+                        "surface-container": "#191f2f",
+                        "on-surface": "#dce2f7",
+                        "tertiary": "#c0c7d3",
+                        "surface-tint": "#ffb4ab",
+                        "surface-container-lowest": "#070e1d",
+                        "surface-bright": "#323949",
+                        "secondary-container": "#404754",
+                        "tertiary-fixed": "#dce3f0",
+                        "surface-container-highest": "#2e3545",
+                        "on-secondary-fixed": "#151c27",
+                        "on-secondary-container": "#aeb5c5",
+                        "on-tertiary-fixed": "#151c25",
+                        "on-surface-variant": "#e6bdb8",
+                        "on-secondary-fixed-variant": "#404754",
+                        "on-secondary": "#2a313d",
+                        "surface-variant": "#2e3545",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#404752",
+                        "primary": "#ffb4ab",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "outline": "#ac8884",
+                        "secondary-fixed": "#dce2f3",
+                        "surface": "#0c1322",
+                        "inverse-on-surface": "#293040",
+                        "surface-dim": "#0c1322",
+                        "surface-container-low": "#141b2b",
+                        "on-primary-container": "#fff6f5",
+                        "on-primary-fixed-variant": "#93000b",
+                        "on-primary": "#690005",
+                        "background": "#0c1322",
+                        "on-tertiary": "#2a313b",
+                        "secondary": "#c0c7d6",
+                        "error": "#ffb4ab",
+                        "primary-container": "#dc2626",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#ffdad6",
+                        "on-primary-fixed": "#410002",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "inverse-primary": "#bf0715",
+                        "tertiary-fixed-dim": "#c0c7d3",
+                        "outline-variant": "#5c403c",
+                        "on-tertiary-container": "#f5f7ff",
+                        "surface-container-high": "#232a3a",
+                        "inverse-surface": "#dce2f7",
+                        "on-background": "#dce2f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #070e1d;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(25, 31, 47, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#141b2b] dark:bg-[#141b2b] shadow-[1px_0_0_0_rgba(255,180,171,0.05)] flex flex-col h-full py-6 z-40">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-black text-[#f8fafc] font-['Space_Grotesk']">Architect AI</h1>
+<p class="text-[#dce2f7] opacity-60 text-xs font-['Space_Grotesk'] uppercase tracking-widest mt-1">Analytical Engine</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active: Upload Dataset -->
+<a class="text-[#dce2f7] opacity-60 hover:opacity-100 p-3 mx-2 flex items-center gap-3 font-['Space_Grotesk'] font-medium hover:bg-[#232a3a] rounded-lg transition-all" data-nav="upload" href="/upload.html">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span>Upload Dataset</span>
+</a>
+<a class="bg-gradient-to-r from-[#dc2626] to-[#ffb4ab] text-white rounded-lg mx-2 p-3 flex items-center gap-3 font-['Space_Grotesk'] font-medium transition-all" data-nav="summary" href="/summary.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">summarize</span>
+<span>Dataset Summary</span>
+</a>
+<a class="text-[#dce2f7] opacity-60 hover:opacity-100 p-3 mx-2 flex items-center gap-3 font-['Space_Grotesk'] font-medium hover:bg-[#232a3a] rounded-lg transition-all hover:translate-x-1 duration-200" data-nav="dashboard" href="/dashboard.html">
+<span class="material-symbols-outlined">analytics</span>
+<span>Dashboard</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 mb-6 bg-surface-container-highest text-primary font-headline font-bold rounded-xl hover:bg-surface-bright transition-colors" id="newAnalysisBtn" type="button">
+                New Analysis
+            </button>
+<div class="pt-6 border-t border-outline-variant/10">
+<a class="text-[#dce2f7] opacity-60 hover:opacity-100 p-3 flex items-center gap-3 font-['Space_Grotesk'] font-medium hover:bg-[#232a3a] rounded-lg transition-all" data-logout href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen p-10 flex flex-col">
+<!-- Header Section -->
+<header class="mb-12 flex justify-between items-end">
+<div>
+<span class="text-[0.6875rem] font-headline font-medium text-primary tracking-[0.2em] uppercase mb-2 block">Workflow / Step 2</span>
+<h2 class="text-4xl font-headline font-bold text-on-surface tracking-tight">Dataset Summary</h2>
+<p class="text-on-surface-variant mt-2 text-sm" id="summarySubtitle">Profiling uploaded data…</p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-full">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-label font-medium opacity-70">ENGINE ONLINE</span>
+</div>
+</div>
+</header>
+<div class="hidden mb-6 p-4 rounded-xl bg-error-container/20 text-on-surface text-sm" id="summaryError"></div>
+<div class="grid grid-cols-12 gap-6 flex-1" id="summaryContent">
+<section class="col-span-12 lg:col-span-8 space-y-6">
+<div class="bg-surface-container-low rounded-xl p-8">
+<h3 class="text-2xl font-headline font-bold mb-2" id="summaryDatasetName">—</h3>
+<p class="text-sm text-on-surface-variant mb-6">Uploaded: <span id="summaryUploadedAt">—</span></p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-container p-4 rounded-lg"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Rows</p><p class="text-2xl font-headline font-bold" id="summaryRows">—</p></div>
+<div class="bg-surface-container p-4 rounded-lg"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Columns</p><p class="text-2xl font-headline font-bold" id="summaryColumns">—</p></div>
+<div class="bg-surface-container p-4 rounded-lg"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">Missing</p><p class="text-2xl font-headline font-bold" id="summaryMissing">—</p></div>
+<div class="bg-surface-container p-4 rounded-lg"><p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">File Size</p><p class="text-2xl font-headline font-bold" id="summaryFileSize">—</p></div>
+</div>
+<div class="grid md:grid-cols-2 gap-6 mb-8">
+<div><h4 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-3">Numeric Columns</h4><ul class="text-sm space-y-1" id="summaryNumericCols"></ul></div>
+<div><h4 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-3">Categorical Columns</h4><ul class="text-sm space-y-1" id="summaryCategoricalCols"></ul></div>
+</div>
+<h4 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-3">Data Preview (first 10 rows)</h4>
+<div class="overflow-x-auto rounded-lg" id="summaryPreviewWrap"></div>
+</div>
+</section>
+<aside class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container p-8 rounded-xl">
+<h3 class="text-xl font-headline font-bold mb-4">Profile Insights</h3>
+<div class="space-y-3 text-sm" id="summaryInsights"></div>
+</div>
+<div class="flex flex-col gap-3">
+<a class="text-center bg-gradient-to-br from-primary-container to-primary py-4 rounded-xl text-on-primary font-headline font-bold" href="#" id="goDashboardBtn">Open Dashboard →</a>
+<a class="text-center bg-surface-container-highest py-4 rounded-xl text-primary font-headline font-bold" href="#" id="goAnalysisBtn">Deep Analysis →</a>
+</div>
+</aside>
+</div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/summary.js"></script>
+</body></html>

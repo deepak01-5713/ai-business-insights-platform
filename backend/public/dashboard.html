@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARCHITECT | KPI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#6b727d",
+                        "surface-container": "#191f2f",
+                        "on-surface": "#dce2f7",
+                        "tertiary": "#c0c7d3",
+                        "surface-tint": "#ffb4ab",
+                        "surface-container-lowest": "#070e1d",
+                        "surface-bright": "#323949",
+                        "secondary-container": "#404754",
+                        "tertiary-fixed": "#dce3f0",
+                        "surface-container-highest": "#2e3545",
+                        "on-secondary-fixed": "#151c27",
+                        "on-secondary-container": "#aeb5c5",
+                        "on-tertiary-fixed": "#151c25",
+                        "on-surface-variant": "#e6bdb8",
+                        "on-secondary-fixed-variant": "#404754",
+                        "on-secondary": "#2a313d",
+                        "surface-variant": "#2e3545",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#404752",
+                        "primary": "#ffb4ab",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "outline": "#ac8884",
+                        "secondary-fixed": "#dce2f3",
+                        "surface": "#0c1322",
+                        "inverse-on-surface": "#293040",
+                        "surface-dim": "#0c1322",
+                        "surface-container-low": "#141b2b",
+                        "on-primary-container": "#fff6f5",
+                        "on-primary-fixed-variant": "#93000b",
+                        "on-primary": "#690005",
+                        "background": "#0c1322",
+                        "on-tertiary": "#2a313b",
+                        "secondary": "#c0c7d6",
+                        "error": "#ffb4ab",
+                        "primary-container": "#dc2626",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#ffdad6",
+                        "on-primary-fixed": "#410002",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "inverse-primary": "#bf0715",
+                        "tertiary-fixed-dim": "#c0c7d3",
+                        "outline-variant": "#5c403c",
+                        "on-tertiary-container": "#f5f7ff",
+                        "surface-container-high": "#232a3a",
+                        "inverse-surface": "#dce2f7",
+                        "on-background": "#dce2f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#141b2b] flex flex-col py-6 shadow-[1px_0_0_0_rgba(255,180,171,0.05)] z-40">
+<div class="px-6 mb-10">
+<div class="text-xl font-black text-[#f8fafc] font-headline">Architect AI</div>
+<div class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant opacity-60 mt-1">Analytical Engine</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="text-[#dce2f7] opacity-60 hover:opacity-100 p-3 mx-2 flex items-center gap-3 font-headline font-medium hover:bg-[#232a3a] rounded-lg transition-all hover:translate-x-1 duration-200" data-nav="upload" href="/upload.html">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+<span>Upload Dataset</span>
+</a>
+<a class="bg-gradient-to-r from-[#dc2626] to-[#ffb4ab] text-white rounded-lg mx-2 p-3 flex items-center gap-3 font-headline font-medium transition-all hover:translate-x-1 duration-200" data-nav="dashboard" href="/dashboard.html">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span>Dashboard</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-surface-container-highest text-primary py-3 px-4 rounded-xl font-headline font-bold text-sm tracking-wide mb-6 hover:brightness-110 transition-all" id="newAnalysisBtn" type="button">
+                New Analysis
+            </button>
+<div class="pt-6 border-t border-outline-variant/10">
+<a class="text-[#dce2f7] opacity-60 hover:opacity-100 p-3 mx-2 flex items-center gap-3 font-headline font-medium hover:bg-[#232a3a] rounded-lg transition-all" data-logout href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 p-10 max-w-[1600px]">
+<!-- Header Section -->
+<header class="mb-12 flex justify-between items-end">
+<div>
+<h1 class="text-4xl font-bold font-headline tracking-tight text-on-surface" id="dashboardTitle">Dataset Dashboard</h1>
+<p class="text-on-surface-variant mt-2 max-w-xl" id="dashboardSubtitle">Metrics computed from your active CSV upload.</p>
+<p class="hidden text-sm text-primary mt-3" id="dashboardError"></p>
+<div class="hidden mt-4 p-4 rounded-xl bg-surface-container-low text-sm" id="datasetMeta"></div>
+<div class="flex gap-6 mt-4 text-xs font-bold uppercase tracking-widest text-on-surface-variant">
+<span>Datasets: <span class="text-on-surface" id="metricDatasets">0</span></span>
+<span>Insights: <span class="text-on-surface" id="metricInsights">0</span></span>
+<span>Reports: <span class="text-on-surface" id="metricReports">0</span></span>
+</div>
+</div>
+<div class="flex gap-4">
+<a class="bg-surface-container flex items-center px-4 py-2 rounded-xl gap-3 hover:bg-surface-container-high transition-colors" href="#" id="viewAnalysisBtn">
+<span class="material-symbols-outlined text-primary text-sm">analytics</span>
+<span class="text-xs font-bold uppercase tracking-wider font-headline">Deep Analysis</span>
+</a>
+</div>
+</header>
+<!-- Top KPI Cards: Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<!-- Revenue Card -->
+<div class="bg-surface-container p-8 rounded-xl relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant block mb-1" id="kpi1Label">Metric 1</span>
+<div class="text-4xl font-headline font-bold" id="kpi1Value">—</div>
+</div>
+<div class="bg-primary-container/20 text-primary px-3 py-1 rounded-full text-xs font-bold font-headline" id="kpi1Sub">—</div>
+</div>
+<div class="h-16 flex items-end gap-1" id="kpi1Spark"></div>
+</div>
+<!-- Growth Card -->
+<div class="bg-surface-container p-8 rounded-xl relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant block mb-1" id="kpi2Label">Metric 2</span>
+<div class="text-4xl font-headline font-bold" id="kpi2Value">—</div>
+</div>
+<div class="bg-primary-container/20 text-primary px-3 py-1 rounded-full text-xs font-bold font-headline" id="kpi2Sub">—</div>
+</div>
+<div class="h-16 flex items-end gap-1" id="kpi2Spark"></div>
+</div>
+<!-- Active Users Card -->
+<div class="bg-surface-container p-8 rounded-xl relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant block mb-1" id="kpi3Label">Metric 3</span>
+<div class="text-4xl font-headline font-bold" id="kpi3Value">—</div>
+</div>
+<div class="bg-primary-container/20 text-primary px-3 py-1 rounded-full text-xs font-bold font-headline" id="kpi3Sub">—</div>
+</div>
+<div class="h-16 flex items-end gap-1" id="kpi3Spark"></div>
+</div>
+</div>
+<!-- Main Analytics Section -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Large Line Chart Card -->
+<div class="col-span-8 bg-surface-container-low rounded-xl p-8 shadow-2xl shadow-black/20">
+<div class="flex justify-between items-center mb-10">
+<h3 class="text-xl font-headline font-bold" data-chart-title>Trend Analysis</h3>
+</div>
+<div class="h-[280px] relative w-full border-l border-b border-outline-variant/10 px-4 pb-2">
+<div class="absolute inset-0 flex items-end gap-2" id="trendChartBars"></div>
+</div>
+<div class="mt-4 flex justify-between gap-2 text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.1em]" id="trendChartLabels"></div>
+</div>
+<!-- Side Categorical Card -->
+<div class="col-span-4 flex flex-col gap-8">
+<!-- Bar Chart Section -->
+<div class="bg-surface-container-low rounded-xl p-8 flex-1">
+<h3 class="text-xl font-headline font-bold mb-8" id="segmentTitle">Category Distribution</h3>
+<div class="space-y-6" id="segmentBars"></div>
+</div>
+<!-- AI Insights Chip/Card -->
+<div class="bg-surface-container-high/50 backdrop-blur-xl border-l-4 border-primary p-6 rounded-xl">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h4 class="text-sm font-bold font-headline uppercase tracking-widest">Architect AI Insight</h4>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed" id="aiInsightText">
+                        Upload a dataset to generate AI insights.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Recent Activity Asymmetric Layout -->
+<section class="mt-12 grid grid-cols-12 gap-8">
+<div class="col-span-12">
+<h3 class="text-2xl font-headline font-bold mb-8">Data Records</h3>
+</div>
+<div class="col-span-7 bg-surface-container-low rounded-xl p-8">
+<table class="w-full">
+<thead>
+<tr class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant text-left">
+<th class="pb-6 px-4">Row</th>
+<th class="pb-6 px-4">Label</th>
+<th class="pb-6 px-4">Status</th>
+<th class="pb-6 px-4 text-right">Value</th>
+</tr>
+</thead>
+<tbody class="text-sm" id="streamsTable"></tbody>
+</table>
+</div>
+<div class="col-span-5 relative group cursor-pointer overflow-hidden rounded-xl">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent z-10"></div>
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Modern dark data center with glowing red server rack lights and sleek futuristic architectural lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsbbWFSVXngdQo4yQ6UpWLJvaoQSSIRf1AHcOqNd_rzIQgAXN8T9N65_p-TL3EZbKHQ5PCM8-oaIzFcc4I95qE_1cYqamuF_-uooDeERr0mCfmvvsi7vOJuVoeyAlQyNH0f53Jkm6ZhJSCcsmyjd9m2dNlPHDFoJGLuM-Cw-wotyoUl9y_HeAC3yroSNIgX8vMWQw_TK2dDtnvf0ZJFXjotgdAr40tG-U1dABWyO8BzMobJsQGo_TFIeruWFYrsn8upbvioVXP1Uo"/>
+<div class="absolute bottom-0 left-0 p-8 z-20">
+<h4 class="text-2xl font-headline font-bold mb-2">Architectural Monitoring</h4>
+<p class="text-sm text-on-surface-variant mb-6">Real-time visualization of the primary data orchestration layer.</p>
+<button class="bg-white/10 backdrop-blur-md px-6 py-2 rounded-lg text-xs font-bold uppercase tracking-widest border border-white/20 hover:bg-white/20 transition-all">
+                        Access Feed
+                    </button>
+</div>
+</div>
+</section>
+<section class="mt-8">
+<h3 class="text-lg font-headline font-bold mb-4">Data Preview</h3>
+<div class="overflow-x-auto bg-surface-container-low rounded-xl p-4" id="dataPreviewTable"></div>
+</section>
+<section class="mt-8">
+<h3 class="text-lg font-headline font-bold mb-4">Recent Activity</h3>
+<ul class="space-y-2 bg-surface-container-low rounded-xl p-4" id="recentActivity"></ul>
+</section>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/charts.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/dashboard.js"></script>
+</body></html>

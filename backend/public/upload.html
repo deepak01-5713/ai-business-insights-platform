@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space_Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#6b727d",
+                        "surface-container": "#191f2f",
+                        "on-surface": "#dce2f7",
+                        "tertiary": "#c0c7d3",
+                        "surface-tint": "#ffb4ab",
+                        "surface-container-lowest": "#070e1d",
+                        "surface-bright": "#323949",
+                        "secondary-container": "#404754",
+                        "tertiary-fixed": "#dce3f0",
+                        "surface-container-highest": "#2e3545",
+                        "on-secondary-fixed": "#151c27",
+                        "on-secondary-container": "#aeb5c5",
+                        "on-tertiary-fixed": "#151c25",
+                        "on-surface-variant": "#e6bdb8",
+                        "on-secondary-fixed-variant": "#404754",
+                        "on-secondary": "#2a313d",
+                        "surface-variant": "#2e3545",
+                        "on-error": "#690005",
+                        "on-tertiary-fixed-variant": "#404752",
+                        "primary": "#ffb4ab",
+                        "primary-fixed-dim": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "outline": "#ac8884",
+                        "secondary-fixed": "#dce2f3",
+                        "surface": "#0c1322",
+                        "inverse-on-surface": "#293040",
+                        "surface-dim": "#0c1322",
+                        "surface-container-low": "#141b2b",
+                        "on-primary-container": "#fff6f5",
+                        "on-primary-fixed-variant": "#93000b",
+                        "on-primary": "#690005",
+                        "background": "#0c1322",
+                        "on-tertiary": "#2a313b",
+                        "secondary": "#c0c7d6",
+                        "error": "#ffb4ab",
+                        "primary-container": "#dc2626",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#ffdad6",
+                        "on-primary-fixed": "#410002",
+                        "secondary-fixed-dim": "#c0c7d6",
+                        "inverse-primary": "#bf0715",
+                        "tertiary-fixed-dim": "#c0c7d3",
+                        "outline-variant": "#5c403c",
+                        "on-tertiary-container": "#f5f7ff",
+                        "surface-container-high": "#232a3a",
+                        "inverse-surface": "#dce2f7",
+                        "on-background": "#dce2f7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #070e1d;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(25, 31, 47, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#141b2b] dark:bg-[#141b2b] shadow-[1px_0_0_0_rgba(255,180,171,0.05)] flex flex-col h-full py-6 z-40">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-black text-[#f8fafc] font-['Space_Grotesk']">Architect AI</h1>
+<p class="text-[#dce2f7] opacity-60 text-xs font-['Space_Grotesk'] uppercase tracking-widest mt-1">Analytical Engine</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active: Upload Dataset -->
+<a class="bg-gradient-to-r from-[#dc2626] to-[#ffb4ab] text-white rounded-lg mx-2 p-3 flex items-center gap-3 font-['Space_Grotesk'] font-medium transition-all" data-nav="upload" href="/upload.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+<span>Upload Dataset</span>
+</a>
+<a class="text-[#dce2f7] opacity-60 hover:opacity-100 p-3 mx-2 flex items-center gap-3 font-['Space_Grotesk'] font-medium hover:bg-[#232a3a] rounded-lg transition-all hover:translate-x-1 duration-200" data-nav="dashboard" href="/dashboard.html">
+<span class="material-symbols-outlined">analytics</span>
+<span>Dashboard</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full py-3 mb-6 bg-surface-container-highest text-primary font-headline font-bold rounded-xl hover:bg-surface-bright transition-colors" id="newAnalysisBtn" type="button">
+                New Analysis
+            </button>
+<div class="pt-6 border-t border-outline-variant/10">
+<a class="text-[#dce2f7] opacity-60 hover:opacity-100 p-3 flex items-center gap-3 font-['Space_Grotesk'] font-medium hover:bg-[#232a3a] rounded-lg transition-all" data-logout href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen p-10 flex flex-col">
+<!-- Header Section -->
+<header class="mb-12 flex justify-between items-end">
+<div>
+<span class="text-[0.6875rem] font-headline font-medium text-primary tracking-[0.2em] uppercase mb-2 block">System / Intake</span>
+<h2 class="text-4xl font-headline font-bold text-on-surface tracking-tight">Data Orchestration</h2>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-full">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-label font-medium opacity-70">ENGINE ONLINE</span>
+</div>
+</div>
+</header>
+<!-- Main Bento Grid -->
+<div class="grid grid-cols-12 gap-6 flex-1">
+<!-- Upload Area: Primary Content -->
+<section class="col-span-12 lg:col-span-8 space-y-6">
+<div id="dropZone" class="relative group h-[450px] flex flex-col items-center justify-center p-12 rounded-xl bg-surface-container-low transition-all duration-500 overflow-hidden">
+<input accept=".csv,text/csv" class="hidden" id="datasetFile" type="file"/>
+<input class="mb-4 w-full max-w-md rounded-lg bg-surface-container-highest px-4 py-2 text-sm" id="datasetName" placeholder="Dataset name (optional)" type="text"/>
+<p class="text-xs text-primary mb-4" id="uploadStatus"></p>
+<!-- Decorative Background for Dropzone -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,#dc2626_0%,transparent_70%)]"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center max-w-md">
+<div class="w-20 h-20 mb-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container shadow-2xl transition-transform duration-500 group-hover:scale-110">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'wght' 200;">upload_file</span>
+</div>
+<h3 class="text-2xl font-headline font-bold mb-4">Initialize Data Stream</h3>
+<p class="text-on-surface-variant font-body mb-8 leading-relaxed">
+                            Drag and drop your enterprise datasets here. Supported formats: <span class="text-on-surface">.CSV, .XLSX, .JSON</span>. 
+                            Maximum payload: 2GB.
+                        </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full">
+<button class="flex-1 bg-gradient-to-br from-primary-container to-primary py-4 px-8 rounded-xl text-on-primary font-headline font-bold tracking-wide active:scale-95 transition-all" id="selectFilesBtn" type="button">
+                                Select Files
+                            </button>
+<button class="flex-1 bg-surface-container-highest hover:bg-surface-bright py-4 px-8 rounded-xl text-on-surface font-headline font-bold transition-all">
+                                Connect API
+                            </button>
+</div>
+</div>
+<!-- Subtle Ghost Border fallback -->
+<div class="absolute inset-0 border-2 border-dashed border-outline-variant/20 rounded-xl pointer-events-none"></div>
+</div>
+<!-- Recent Uploads / Asymmetric Column -->
+<div class="grid grid-cols-2 gap-6">
+<div class="bg-surface-container p-6 rounded-xl">
+<h4 class="text-xs font-headline font-bold tracking-widest text-on-surface-variant uppercase mb-4">Recent Streams</h4>
+<ul class="space-y-4" id="recentDatasets"></ul>
+</div>
+<div class="bg-surface-container p-6 rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-xs font-headline font-bold tracking-widest text-on-surface-variant uppercase mb-4">Engine Health</h4>
+<div class="flex items-end gap-2 mb-2">
+<span class="text-3xl font-headline font-bold">99.8%</span>
+<span class="text-xs text-primary mb-1 font-label font-bold">+0.2</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-tight">Processing nodes optimized for high-density tabular calculation.</p>
+</div>
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/5 rounded-full blur-2xl"></div>
+</div>
+</div>
+</section>
+<!-- Sidebar Info: Auto Data Cleaning -->
+<aside class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<!-- Cleaning Progress Section -->
+<div class="bg-surface-container p-8 rounded-xl h-full border-b-2 border-outline-variant/10 shadow-2xl relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xl font-headline font-bold">Auto-Cleaning</h3>
+<span class="text-[0.6875rem] font-label font-bold text-primary px-2 py-1 bg-primary/10 rounded">ACTIVE</span>
+</div>
+<!-- Sleek Loader -->
+<div class="mb-10">
+<div class="flex justify-between items-end mb-3">
+<span class="text-sm font-headline font-medium text-on-surface">Transformation Progress</span>
+<span class="text-2xl font-headline font-bold text-primary">64%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-primary w-[64%] shadow-[0_0_8px_rgba(220,38,38,0.5)]"></div>
+</div>
+</div>
+<!-- Status Labels -->
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<p class="text-sm font-headline font-bold">Normalizing headers...</p>
+<p class="text-xs text-on-surface-variant font-body">Standardizing snake_case for 14 columns</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div>
+<p class="text-sm font-headline font-bold">Handling missing values...</p>
+<p class="text-xs text-on-surface-variant font-body">Median imputation applied to 'Profit_Margin'</p>
+</div>
+</div>
+<div class="flex items-start gap-4 animate-pulse">
+<div class="w-6 h-6 rounded-full border border-primary/40 flex items-center justify-center mt-0.5">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+</div>
+<div>
+<p class="text-sm font-headline font-bold text-primary">Detecting anomalies...</p>
+<p class="text-xs text-on-surface-variant font-body">Running isolation forest algorithms</p>
+</div>
+</div>
+<div class="flex items-start gap-4 opacity-40">
+<div class="w-6 h-6 rounded-full border border-outline-variant flex items-center justify-center mt-0.5"></div>
+<div>
+<p class="text-sm font-headline font-bold">Refining datatypes...</p>
+<p class="text-xs text-on-surface-variant font-body">Pending completion of anomaly scan</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Insight Chip (Contextual) -->
+<div class="bg-error-container/10 p-6 rounded-xl border-l-4 border-primary shadow-[0_0_20px_rgba(220,38,38,0.05)]">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary">priority_high</span>
+<div>
+<p class="text-xs font-headline font-bold uppercase tracking-widest text-primary mb-1">Architecture Alert</p>
+<p class="text-sm font-body leading-relaxed text-on-surface">Duplicate entries detected in previous session. System will auto-merge identified clusters upon upload.</p>
+</div>
+</div>
+</div>
+<!-- Visual Asset Card -->
+<div class="rounded-xl overflow-hidden h-40 relative">
+<img alt="Analytical architecture visualization" class="w-full h-full object-cover grayscale opacity-40" data-alt="abstract architectural rendering with sharp geometric lines and dark atmospheric lighting in a deep navy and industrial red color palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFU_vrxlMkRJeMpRPxm_poEzGxrMlyimHwbVyuuQ1VnzwFy5RHpO3x9JwFJdj3Y0ZcU8Ef7xpfUH9Wd99w-Gcz_oQda8WsgSzL84rmSp8klWxdLYTSyxNIZO7U_bDV79r6leNOnQShntQuf0jcWcDbA8IW1Zp0lcvxVnkUGq780MaBLaXuuOHN-MpkSPiuHuxkv_t2XxQWrBUCB-ZgZummFihPOxVSAUQ2RQyj4u_nkpUcUPtQwvIvX3J5n6QeZAurwuWzs_VQG1g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent"></div>
+</div>
+</aside>
+</div>
+</main>
+<script src="/js/api.js"></script>
+<script src="/js/utils.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/upload.js"></script>
+</body></html>

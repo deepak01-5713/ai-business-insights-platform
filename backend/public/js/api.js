@@ -1,4 +1,4 @@
-const API_BASE = '';
+const API_BASE = window.ARCHITECT_API_BASE || '';
 
 function getToken() {
   return localStorage.getItem('token');

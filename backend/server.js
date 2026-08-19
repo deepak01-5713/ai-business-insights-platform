@@ -45,10 +45,10 @@ app.use('/api/reports', reportRoutes);
 app.use('/api/analytics', analyticsRoutes);
 
 app.get('/', (req, res) => {
-  res.redirect('/login.html');
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-['login', 'upload', 'summary', 'dashboard', 'analysis'].forEach((page) => {
+['index', 'login', 'upload', 'summary', 'dashboard', 'analysis'].forEach((page) => {
   app.get(`/${page}`, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', `${page}.html`));
   });

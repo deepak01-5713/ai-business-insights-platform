@@ -1,0 +1,19 @@
+{
+  "name": "ai-business-insights-platform",
+  "version": "1.0.0",
+  "description": "AI Business Insights Platform - Acdyon Frontend Challenge",
+  "scripts": {
+    "build": "echo \"Build complete\"",
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "seed": "cd backend && npm run seed"
+  },
+  "keywords": [
+    "ai",
+    "business-intelligence",
+    "kpi-dashboard",
+    "analytics"
+  ],
+  "author": "",
+  "license": "MIT"
+}
